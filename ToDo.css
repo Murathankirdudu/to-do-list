@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #2C2C2C;
+  background-color: #FFFFFF;
+}
+
+aside {
+  width: 200px;
+  padding: 24px;
+  background-color: #EFEFEF;
+}
+
+main {
+  flex: 1;
+  padding: 32px 48px;
+}
+
+h2 {
+  color: #185FA5;
+}
+
+.ekleme-alani {
+    display: flex;
+    gap: 8px;
+}
+
+#gorevInput {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+#ekleBtn {
+    padding: 12px 24px;
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: #185FA5;
+    border: none;
+    border-radius: 8px;
+}
+
+#gorevListesi {
+    list-style: none;
+    padding: 0;
+}
+
+#gorevListesi li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background-color: #EFEFEF;
+    border-radius: 8px;
+}
+
+#gorevListesi button {
+  border: none;
+  background: none;
+  color: #A32D2D;
+  cursor: pointer;
+}
+
+aside p {
+  padding: 10px 12px;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#gorevListesi.sadece-biten li:not(:has(input:checked)) {
+  display: none;
+}
+
+aside p:hover {
+  background-color: #185FA5;
+  color: #FFFFFF;
+}
+
+
+#gorevListesi li span {
+  flex: 1;
+  margin-left: 12px;
+}
