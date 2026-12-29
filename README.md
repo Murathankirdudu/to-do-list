@@ -2,7 +2,7 @@
 
 A simple to-do list app built with HTML, CSS and JavaScript.
 
-**Live demo:** https://murathankirdudu.github.io/ToDoList/ToDo.html
+**Live demo:** https://murathankirdudu.github.io/to-do-list/ToDo.html
 
 ## Features
 - Add and delete tasks
