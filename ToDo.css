@@ -69,9 +69,14 @@ aside p {
   background-color: #FFFFFF;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 #gorevListesi.sadece-biten li:not(:has(input:checked)) {
+  display: none;
+}
+
+#gorevListesi.sadece-kalan li:has(input:checked) {
   display: none;
 }
 
@@ -80,8 +85,34 @@ aside p:hover {
   color: #FFFFFF;
 }
 
+aside p.secili {
+  background-color: #185FA5;
+  color: #FFFFFF;
+}
 
 #gorevListesi li span {
   flex: 1;
   margin-left: 12px;
+}
+
+
+@media (max-width: 600px) {
+  body{
+    flex-direction: column;
+  }
+
+  aside{
+    width: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+  }
+
+
+  main {
+    padding: 16px;
+  }
+
+
 }

@@ -4,7 +4,7 @@ const gorevListesi = document.getElementById("gorevListesi");
 
 const tumu = document.getElementById("tumu");
 const bitenler = document.getElementById("bitenler");
-
+const bitmeyenler = document.getElementById("bitmeyenler");
 
 
 // Kayıtlı görevleri oku. Kayıt yoksa boş diziyle başla.
@@ -86,26 +86,49 @@ ekleBtn.addEventListener("click", gorevEkle);
 gorevler.forEach(kartOlustur);
 
 
+function sekmeSec(sekme) {
+    tumu.classList.remove("secili");
+    bitenler.classList.remove("secili");
+    bitmeyenler.classList.remove("secili");
 
+    sekme.classList.add("secili");
+    localStorage.setItem("sekme", sekme.id);
+}
 
 function bitenleriGoster() {
     gorevListesi.classList.add("sadece-biten");
-
-
+    sekmeSec(bitenler);
+    gorevListesi.classList.remove("sadece-kalan");
 }
+
 
 bitenler.addEventListener("click", bitenleriGoster);
 
-
 function hepsiniGoster() {
     gorevListesi.classList.remove("sadece-biten");
+    gorevListesi.classList.remove("sadece-kalan");
+    sekmeSec(tumu);
 }
 
 tumu.addEventListener("click", hepsiniGoster);
 
 
+function kalanlariGoster() {
+    gorevListesi.classList.remove("sadece-biten");
+    gorevListesi.classList.add("sadece-kalan");
 
+    sekmeSec(bitmeyenler);
+}
 
+bitmeyenler.addEventListener("click", kalanlariGoster);
+
+const sonSekme = localStorage.getItem("sekme");
+if (sonSekme === "bitenler") {
+    bitenleriGoster();
+}
+else if (sonSekme === "bitmeyenler") {
+    kalanlariGoster();
+}
 
 
 
