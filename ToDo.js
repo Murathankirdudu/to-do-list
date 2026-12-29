@@ -44,7 +44,7 @@ function kartOlustur(yazi) {
     tik.addEventListener("change", tikDegisti);
 
     const silBtn = document.createElement("button");
-    silBtn.textContent = "Sil";
+    silBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
 
     function gorevSil() {
         li.remove();
@@ -81,6 +81,14 @@ function gorevEkle() {
 }
 
 ekleBtn.addEventListener("click", gorevEkle);
+
+function enterKontrol(event) {
+if (event.key === "Enter") {
+    gorevEkle();
+    }
+}
+
+gorevInput.addEventListener("keydown",enterKontrol);
 
 // sayfa açılınca: kayıtlı her görev için kart çiz
 gorevler.forEach(kartOlustur);

@@ -60,8 +60,13 @@ h2 {
 #gorevListesi button {
   border: none;
   background: none;
-  color: #A32D2D;
+  color: #888888;
   cursor: pointer;
+}
+
+
+#gorevListesi button:hover {
+  color: #a32d2d;
 }
 
 aside p {
